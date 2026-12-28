@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gujarati Hindi AI Voice Studio</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #17120d;
+  color: #fff8ec;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+}
+h1 { color: #e8c98a; }
+label {
+  display: block;
+  margin-top: 20px;
+  color: #e8c98a;
+}
+textarea, select {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: #100e0b;
+  color: white;
+  border: 1px solid #e8c98a;
+  font-size: 16px;
+}
+textarea { height: 180px; }
+button {
+  padding: 13px;
+  margin: 8px 4px 0 0;
+  border: 0;
+  border-radius: 10px;
+  background: #e8c98a;
+  color: #21170b;
+  font-weight: bold;
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>ગુજરાતી / हिंदी AI Voice Generator</h1>
+<p>તમારું લખાણ અવાજમાં સાંભળો.</p>
+
+<label>ભાષા પસંદ કરો</label>
+<select id="lang">
+<option value="gu-IN">ગુજરાતી</option>
+<option value="hi-IN">हिन्दी</option>
+</select>
+
+<label>તમારું લખાણ લખો</label>
+<textarea id="txt" maxlength="7000" placeholder="અહીં લખાણ લખો..."></textarea>
+
+<label>Voice પસંદ કરો</label>
+<select id="voice"></select>
+
+<label>બોલવાની ઝડપ</label>
+<select id="speed">
+<option value="0.8">ધીમો</option>
+<option value="1" selected>નોર્મલ</option>
+<option value="1.2">ઝડપી</option>
+</select>
+
+<br><br>
+<button onclick="speak()">▶ અવાજ સાંભળો</button>
+<button onclick="speechSynthesis.pause()">⏸ Pause</button>
+<button onclick="speechSynthesis.resume()">▶ Resume</button>
+<button onclick="speechSynthesis.cancel()">■ Stop</button>
+
+<p id="status">તમારું લખાણ લખો.</p>
+</main>
+
+<script>
+const lang = document.getElementById("lang");
+const voice = document.getElementById("voice");
+let voices = [];
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  voice.innerHTML = '<option value="">Default Voice</option>';
+
+  voices.filter(v =>
+    v.lang.toLowerCase().startsWith(lang.value.slice(0,2))
+  ).forEach(v => {
+    let option = document.createElement("option");
+    option.value = v.name;
+    option.textContent = v.name + " (" + v.lang + ")";
+    voice.appendChild(option);
+  });
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+lang.onchange = loadVoices;
+
+function speak() {
+  let text = document.getElementById("txt").value.trim();
+
+  if (!text) {
+    alert("પહેલા લખાણ લખો!");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = lang.value;
+  msg.rate = Number(document.getElementById("speed").value);
+
+  let selected = voices.find(v => v.name === voice.value);
+  if (selected) msg.voice = selected;
+
+  msg.onstart = () => {
+    document.getElementById("status").textContent = "અવાજ ચાલુ છે...";
+  };
+
+  msg.onend = () => {
+    document.getElementById("status").textContent = "પૂર્ણ થયું!";
+  };
+
+  speechSynthesis.speak(msg);
+}
+</script>
+</body>
+</html>
