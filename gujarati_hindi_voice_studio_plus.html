@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17120d">
+<title>Gujarati & Hindi AI Voice Studio</title>
+<style>
+:root{--bg:#17120d;--panel:#211a13;--field:#100e0b;--gold:#e8c98a;--muted:#b9ad9b;--line:#51432e;--white:#fff8ec}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#352515 0,#17120d 48%);color:var(--white);font-family:system-ui,-apple-system,"Noto Sans Gujarati","Noto Sans Devanagari",sans-serif}
+main{max-width:780px;margin:0 auto;padding:24px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.07em}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 11px;font-size:10px;letter-spacing:0}
+h1{font-size:clamp(25px,6vw,36px);margin:25px 0 6px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.6}
+.panel{background:rgba(33,26,19,.96);border:1px solid #463824;border-radius:22px;padding:19px;margin-bottom:15px}
+label{display:block;color:var(--gold);font-weight:700;margin:16px 0 8px}
+textarea,select,input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:13px;color:var(--white);padding:13px;font:inherit;font-size:15px;outline:none}
+textarea{min-height:175px;resize:vertical;line-height:1.8}select{min-height:49px}textarea:focus,select:focus,input:focus{border-color:var(--gold)}
+.hint{color:var(--muted);font-size:12px;margin-top:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.rangeRow{display:flex;align-items:center;gap:12px}.rangeRow input{padding:0;accent-color:var(--gold)}.rangeRow span{min-width:48px;color:var(--gold);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.btn{border:1px solid var(--line);border-radius:13px;padding:12px 15px;background:#302417;color:var(--white);font-weight:700;font-size:14px;cursor:pointer}.btn.primary{background:var(--gold);color:#21170b;border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}.note{padding:13px;border:1px solid #5b492e;border-radius:13px;color:#d8c7a7;font-size:12px;line-height:1.65}
+footer{color:#857966;font-size:11px;text-align:center;margin-top:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.panel{padding:15px}.top{align-items:flex-start;flex-direction:column}.btn{flex:1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span>GUJARATI • HINDI VOICE STUDIO</span><span class="pill">MOBILE FRIENDLY</span></div>
+  <h1>ગુજરાતી / हिंदी AI Voice Studio</h1>
+  <p class="sub">ગુજરાતી અને હિન્દી લખાણને અવાજમાં સાંભળો. અવાજ, બોલવાની રીત, ગતિ અને ટોન પસંદ કરો.</p>
+
+  <section class="panel">
+    <label for="lang">ભાષા / भाषा</label>
+    <select id="lang"><option value="gu-IN">ગુજરાતી (Gujarati)</option><option value="hi-IN">हिन्दी (Hindi)</option></select>
+
+    <label for="script">લખાણ / अपना टेक्स्ट</label>
+    <textarea id="script" maxlength="7000" placeholder="અહીં ગુજરાતી અથવા હિન્દી લખાણ લખો...&#10;यहाँ हिंदी या गुजराती टेक्स्ट लिखें..."></textarea>
+    <div class="hint"><span id="count">0</span> / 7000 અક્ષર</div>
+
+    <div class="grid">
+      <div><label for="gender">અવાજનો પ્રકાર / Voice type</label>
+        <select id="gender"><option value="all">બધા અવાજ / All voices</option><option value="female">સ્ત્રી અવાજ / Female</option><option value="male">પુરુષ અવાજ / Male</option></select>
+      </div>
+      <div><label for="voice">AI Voice / અવાજ પસંદ કરો</label><select id="voice"><option value="">ડિવાઇસનો ડિફોલ્ટ અવાજ</option></select></div>
+    </div>
+
+    <label for="style">Voice Style / બોલવાની રીત</label>
+    <select id="style">
+      <option value="normal">સ્વાભાવિક / સામાન્ય</option>
+      <option value="comedy">કોમેડી / રમૂજી</option>
+      <option value="story">વાર્તા / कहानी</option>
+      <option value="devotional">ભક્તિમય / भक्तिमय</option>
+      <option value="calm">શાંત / शांत</option>
+    </select>
+
+    <label for="rate">બોલવાની ગતિ / बोलने की गति</label>
+    <div class="rangeRow"><input id="rate" type="range" min=".65" max="1.25" step=".05" value=".9"><span id="rateVal">0.90x</span></div>
+    <label for="pitch">અવાજનો ટોન / आवाज़ का टोन</label>
+    <div class="rangeRow"><input id="pitch" type="range" min=".7" max="1.3" step=".05" value="1"><span id="pitchVal">1.00</span></div>
+
+    <div class="actions">
+      <button class="btn primary" id="play">▶ અવાજ સાંભળો / सुनें</button>
+      <button class="btn" id="pause">Ⅱ Pause</button>
+      <button class="btn" id="resume">▶ ચાલુ કરો / Resume</button>
+      <button class="btn" id="stop">■ Stop</button>
+    </div>
+    <div class="status" id="status" role="status">લખાણ દાખલ કરો અને “અવાજ સાંભળો” દબાવો.</div>
+  </section>
+
+  <section class="panel">
+    <h3 style="color:var(--gold);margin:0 0 8px">MP3 / Gemini AI Voice</h3>
+    <p class="hint" style="font-size:13px;line-height:1.6">MP3 ડાઉનલોડ અને વધુ કુદરતી Gemini AI અવાજ માટે સુરક્ષિત backend/server જોડવો જરૂરી છે. આ બ્રાઉઝર-only ફાઇલમાં API key મૂકવામાં આવતી નથી.</p>
+    <button class="btn" id="mp3" disabled>⬇ MP3 Download (Backend જરૂરી)</button>
+    <div class="status" id="mp3status">MP3 સુવિધા backend જોડાયા પછી ચાલુ થશે.</div>
+  </section>
+
+  <div class="note"><b>અવાજ વિશે:</b> હાલમાં આ પેજ તમારા ફોન અથવા બ્રાઉઝરમાં ઉપલબ્ધ Text-to-Speech અવાજ વાપરે છે. પુરુષ/સ્ત્રીનું ફિલ્ટર અવાજના નામ પરથી અંદાજ કરે છે; દરેક ફોનમાં બધા વિકલ્પો ઉપલબ્ધ હોવાની ખાતરી નથી. એક જ પસંદ કરેલો અવાજ આખું લખાણ બોલે છે, જેથી વાર્તામાં અવાજ સતત એકસરખો રહે.</div>
+  <footer>Gujarati & Hindi • Text to Speech • Browser voice</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+let voices=[];
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices();
+  refreshVoiceList();
+}
+function refreshVoiceList(){
+  const lang=$('lang').value.slice(0,2), gender=$('gender').value, old=$('voice').value;
+  const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(lang));
+  const filtered=matching.filter(v=>{
+    if(gender==='all')return true;
+    const n=v.name.toLowerCase();
+    const female=/female|woman|zira|samantha|karen|susan|victoria|moira|tessa|lekha|heera|swara|aditi/.test(n);
+    const male=/male|man|david|mark|daniel|alex|rishi|hemant|madhur/.test(n);
+    return gender==='female'?female:male;
+  });
+  $('voice').innerHTML='<option value="">ડિવાઇસનો ડિફોલ્ટ અવાજ</option>';
+  (filtered.length?filtered:matching).forEach(v=>{
+    const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';$('voice').appendChild(o);
+  });
+  if([...$('voice').options].some(o=>o.value===old))$('voice').value=old;
+  if(gender!=='all'&&!filtered.length)$('status').textContent='આ ભાષા માટે આ પ્રકારનો સ્પષ્ટ ઓળખાતો અવાજ મળ્યો નથી; ઉપલબ્ધ અવાજો બતાવ્યા છે.';
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
+$('lang').addEventListener('change',()=>{refreshVoiceList();$('status').textContent='ભાષા બદલાઈ ગઈ છે. હવે લખાણ સાંભળો.'});
+$('gender').addEventListener('change',refreshVoiceList);
+$('script').addEventListener('input',()=>$('count').textContent=$('script').value.length);
+$('rate').addEventListener('input',()=>$('rateVal').textContent=Number($('rate').value).toFixed(2)+'x');
+$('pitch').addEventListener('input',()=>$('pitchVal').textContent=Number($('pitch').value).toFixed(2));
+$('play').addEventListener('click',()=>{
+ const text=$('script').value.trim();
+ if(!text){$('status').textContent='પહેલા લખાણ લખો. / पहले टेक्स्ट लिखें।';return;}
+ if(!synth){$('status').textContent='આ બ્રાઉઝરમાં Text-to-Speech ઉપલબ્ધ નથી.';return;}
+ synth.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=$('lang').value;u.rate=Number($('rate').value);u.pitch=Number($('pitch').value);
+ const selected=voices.find(v=>v.name===$('voice').value);if(selected)u.voice=selected;
+ const style=$('style').value;
+ if(style==='calm'){u.rate=Math.min(u.rate,.82);u.pitch=.92;}
+ if(style==='devotional'){u.rate=Math.min(u.rate,.84);u.pitch=.96;}
+ if(style==='story'){u.rate=Math.min(u.rate,.88);u.pitch=1.06;}
+ if(style==='comedy'){u.rate=Math.min(u.rate,1.05);u.pitch=1.12;}
+ u.onstart=()=>$('status').textContent='અવાજ ચાલી રહ્યો છે... / आवाज़ चल रही है...';
+ u.onend=()=>$('status').textContent='પૂર્ણ થયું. / पूरा हुआ।';
+ u.onerror=e=>$('status').textContent='અવાજ ચલાવવામાં સમસ્યા: '+e.error;
+ synth.speak(u);
+});
+$('pause').addEventListener('click',()=>{if(synth&&synth.speaking){synth.pause();$('status').textContent='Pause કર્યું.'}});
+$('resume').addEventListener('click',()=>{if(synth&&synth.paused){synth.resume();$('status').textContent='ફરી ચાલુ કર્યું.'}});
+$('stop').addEventListener('click',()=>{if(synth)synth.cancel();$('status').textContent='અવાજ બંધ કર્યો. / आवाज़ रोक दिया।'});
+$('mp3').addEventListener('click',()=>{$('mp3status').textContent='MP3 ડાઉનલોડ માટે સુરક્ષિત TTS backend/API જોડવાની જરૂર છે.'});
+</script>
+</body></html>
